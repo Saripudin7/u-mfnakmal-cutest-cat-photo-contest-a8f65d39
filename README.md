@@ -26,8 +26,12 @@ No photo, no copied image, no network asset.
   1 MiB cap), shipped in the repository.
 - `main.py` — the graded entry program, standard library only. It copies
   `entry.png` to `/output/entry.png` (or `$MAKEFUN_OUTPUT/entry.png`)
-  byte-for-byte, then self-checks the PNG signature, the 1024x1024
-  dimensions and the 1 MiB size cap. Fully deterministic: every run
+  byte-for-byte, then self-checks the file three ways: its SHA-256 must
+  match the pinned digest recorded in the code, every PNG chunk's CRC-32
+  must check out, and the file must end with a proper IEND chunk — plus
+  the 1024x1024 dimensions and the 1 MiB size cap. The same checks run on
+  the source before the copy and on the copy afterwards, so a corrupted
+  file fails loudly instead of scoring 0. Fully deterministic: every run
   produces the identical file.
 
 ## Reproduce
